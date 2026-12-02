@@ -3,6 +3,54 @@
 All notable changes to tlsprint are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [v1.0.9] - 2026-12-02
+
+模块标签：`v1.0.9`（根模块，含 preset 数据与解析修复）、`utls/v1.1.3`、
+`client/v1.1.3`。子模块本次只上抬对根模块的依赖（`v1.0.8` → `v1.0.9`，`client`
+另把 `utls` 抬到 `v1.1.3`）——预设数据内嵌在根模块里，不抬的话它们的使用者拿到的
+仍是旧的 53 个预设。
+
+### Fixed
+
+- **`hello`：`compress_certificate` 扩展的长度前缀读错了（真实缺陷）**。
+  `DecodeCertCompression` 一直按 **2 字节**长度前缀解析，而 RFC 8879 §3.1 声明的
+  算法向量是一字节前缀（`CertificateCompressionAlgorithm algorithms<2..2^8-2>`）。
+  实测真实字节：Chrome 158 发 `020002`（仅 brotli），Firefox 153.8.0esr 发
+  `06000100020003`（zlib/brotli/zstd）。旧代码把 `0x0200`/`0x0600` 当成列表长度，
+  于是 `Parse` 对**任何带该扩展的真实 ClientHello** 都返回
+  `compress_certificate: hello: malformed client hello`——也就是说库此前根本解析
+  不了真实的 Chrome/Firefox ClientHello。
+
+  这个缺陷没被更早发现，是因为两边都自洽：测试里的 ClientHello 由本库自己的编码器
+  生成（同为 2 字节前缀，编码解码互相抵消），而预设来自独立脚本，不走 `hello.Parse`。
+
+  修复：`DecodeCertCompression` 改用 1 字节前缀；新增 `EncodeCertCompression`；
+  `ToClientHello` 补上 `setPayload(iana.ExtCompressCertificate, …)`（此前编码路径
+  根本没写这个扩展，会产出空 body）。新增回归测试用真实浏览器的两个 body 做
+  golden 向量（`hello/certcompression_test.go`）。
+
+### Added
+
+- **Preset**：新增 `TLS_FIREFOX_153_MACOS_10_15_7`，注册表 53 → 54 个，
+  `Lookup("firefox")` 现解析到 153。
+
+  来源不是 peet.ws，而是**本地抓包**：给随包自带的 Firefox 153.8.0esr
+  （`firfox_spider` 定制构建）注入自签 CA，用本地 TLS+HTTP/2 服务器 `ffcap`
+  同时抓 ClientHello 原始字节与解密后的 h2 帧流，两次独立握手逐字段一致。
+
+  与 `TLS_FIREFOX_151_WINDOWS` 相比，传输层有两处真实差异（macOS 与 Windows 的
+  密码学差异，不是版本漂移）：cipher 多了 `49162`（ECDHE-RSA-AES256-SHA，16 个
+  cipher），签名算法多了 `515`（ecdsa_sha1，11 个）；扩展顺序（17 个）、
+  `supported_groups`（含 X25519MLKEM768 `0x11ec`）、`supported_versions`、
+  `cert_compression`、`delegated_credentials`、`record_size_limit`（16385）以及
+  Akamai HTTP/2 指纹（`1:65536;2:0;4:131072;5:16384|12517377|0:0:41|m,a,s,p`）
+  全部一致。该预设同时被 JA3 不变量测试与 `utls` 线上字节级回环测试覆盖。
+
+  用 `utls` 适配器实连本地抓包服务器，与真实 Firefox 的 ClientHello 逐扩展比对：
+  17 个扩展里 **15 个的 body 逐字节相同**，只有两个由客户端随机/自行生成的除外——
+  `key_share`（真实 Firefox 带 MLKEM768+X25519+P-256 三份，`utls` 只发前两份）与
+  ECH grease（载荷长度不同）。它们不影响 JA3/JA4/peetprint。
+
 ## [v1.0.8] - 2026-11-23
 
 模块标签：`v1.0.8`（根模块，含 preset 数据）、`utls/v1.1.2`、`client/v1.1.2`。

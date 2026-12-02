@@ -133,5 +133,6 @@ func ToClientHello(p *tlsprint.TLSProfile) (*ClientHello, error) {
 	setPayload(iana.ExtSignatureAlgorithms, EncodeSignatureAlgorithms(p.SignatureAlgorithms))
 	setPayload(iana.ExtSignatureAlgorithmsCert, EncodeSignatureAlgorithms(p.SignatureAlgorithmsCert))
 	setPayload(iana.ExtPSKKeyExchangeModes, EncodePSKModes(p.PSKKeyExchangeModes))
+	setPayload(iana.ExtCompressCertificate, EncodeCertCompression(p.CertCompression))
 	return ch, nil
 }

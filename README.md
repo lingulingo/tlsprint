@@ -231,7 +231,7 @@ Response 方法（`*Response`，body 已读入内存）：
 - **真实可用的编解码**：JA3 字符串 / md5、按 [JA4 规范](https://github.com/FoxIO-LLC/ja4)
   实现并用规范自带样例向量验证的 JA4、以及字节级保真的 ClientHello **解析 ⇄
   构造**（未知扩展原样保留）。
-- **精选指纹注册表**：53 个真实 profile（Chrome / Firefox / Safari / Edge /
+- **精选指纹注册表**：54 个真实 profile（Chrome / Firefox / Safari / Edge /
   Opera / curl / OkHttp / WeChat / Charles / Reqable / Fiddler / IE /
   PowerShell），内嵌、带版本与出处，测试保证每个 profile 的列表能反推出其源
   抓包的 JA3。
@@ -406,7 +406,7 @@ TLS 指纹库大致分两类：**只有引擎**（给你一个 TLS 栈，其余�
 | **JA3** | 随机 hello | 字符串 | 字符串 | **可双向 + md5** |
 | **JA4** | 部分 | 部分 | 常缺失 | **符合规范，用其官方样例向量测试** |
 | **HTTP/2 SETTINGS/优先级/头顺序** | 无 | Go 默认（非逐字节） | C++/fork | **逐字节（fork 的 `x/net/http2`）** |
-| **预设注册表** | 硬编码 parrot | 硬编码 | 大型生成 | **53 个精选 + 可验证（JA3 不变量）+ 可复现管线** |
+| **预设注册表** | 硬编码 parrot | 硬编码 | 大型生成 | **54 个精选 + 可验证（JA3 不变量）+ 可复现管线** |
 | **API 手感** | 底层 | `NewClient().SetBrowser` | curl_cffi | **curl_cffi 风格 + 流式构建器** |
 
 **为什么选 tlsprint：**
@@ -454,6 +454,7 @@ TLS 指纹库大致分两类：**只有引擎**（给你一个 TLS 栈，其余�
 | `TLS_FIREFOX_143` | firefox | windows | 143 |
 | `TLS_FIREFOX_145` | firefox | windows | 145 |
 | `TLS_FIREFOX_151_WINDOWS` | firefox | windows | 151 |
+| `TLS_FIREFOX_153_MACOS_10_15_7` | firefox | macos | 153 |
 | `TLS_SAFARI_16_5_1_MACOS_10_15_7` | safari | macos | 16.5.1 |
 | `TLS_SAFARI_18_1_MACOS_10_15_7` | safari | macos | 18.1 |
 | `TLS_SAFARI_18_4_MACOS_10_15_7` | safari | macos | 18.4 |

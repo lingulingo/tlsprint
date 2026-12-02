@@ -6771,6 +6771,155 @@
           "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.64(0x18004029) NetType/4G Language/zh_CN"
         }
       }
+    },
+    {
+      "key": "TLS_FIREFOX_153_MACOS_10_15_7",
+      "id": "33389500-9a7e-4789-8dbe-7debabd28a05",
+      "product": "firefox",
+      "platform": "macos",
+      "version": "153",
+      "tls": {
+        "legacy_version": 771,
+        "cipher_suites": [
+          4865,
+          4867,
+          4866,
+          49195,
+          49199,
+          52393,
+          52392,
+          49196,
+          49200,
+          49162,
+          49171,
+          49172,
+          156,
+          157,
+          47,
+          53
+        ],
+        "extensions": [
+          0,
+          23,
+          65281,
+          10,
+          11,
+          35,
+          16,
+          5,
+          34,
+          18,
+          51,
+          43,
+          13,
+          45,
+          28,
+          27,
+          65037
+        ],
+        "supported_groups": [
+          4588,
+          29,
+          23,
+          24,
+          25,
+          256,
+          257
+        ],
+        "ec_point_formats": "AA==",
+        "supported_versions": [
+          772,
+          771
+        ],
+        "signature_algorithms": [
+          1027,
+          1283,
+          1539,
+          2052,
+          2053,
+          2054,
+          1025,
+          1281,
+          1537,
+          515,
+          513
+        ],
+        "cert_compression": [
+          1,
+          2,
+          3
+        ],
+        "delegated_credentials": [
+          1027,
+          1283,
+          1539,
+          515
+        ],
+        "record_size_limit": 16385,
+        "disable_grease": true,
+        "ja3": "771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49162-49171-49172-156-157-47-53,0-23-65281-10-11-35-16-5-34-18-51-43-13-45-28-27-65037,4588-29-23-24-25-256-257,0"
+      },
+      "http2": {
+        "settings": [
+          {
+            "id": 1,
+            "value": 65536
+          },
+          {
+            "id": 2,
+            "value": 0
+          },
+          {
+            "id": 4,
+            "value": 131072
+          },
+          {
+            "id": 5,
+            "value": 16384
+          }
+        ],
+        "window_update": 12517377,
+        "headers_stream_id": 3,
+        "pseudo_header_order": [
+          ":method",
+          ":path",
+          ":authority",
+          ":scheme"
+        ],
+        "header_priority": {
+          "stream_dep": 0,
+          "exclusive": false,
+          "weight": 41
+        }
+      },
+      "headers": {
+        "order": [
+          "user-agent",
+          "accept",
+          "accept-language",
+          "accept-encoding",
+          "upgrade-insecure-requests",
+          "sec-fetch-dest",
+          "sec-fetch-mode",
+          "sec-fetch-site",
+          "sec-fetch-user",
+          "priority",
+          "te"
+        ],
+        "values": {
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "Accept-Encoding": "gzip, deflate, br, zstd",
+          "Accept-Language": "en-US,en;q=0.9",
+          "Priority": "u=0, i",
+          "Sec-Fetch-Dest": "document",
+          "Sec-Fetch-Mode": "navigate",
+          "Sec-Fetch-Site": "none",
+          "Sec-Fetch-User": "?1",
+          "Te": "trailers",
+          "Upgrade-Insecure-Requests": "1",
+          "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) Gecko/20100101 Firefox/153.0"
+        }
+      }
     }
   ]
 }

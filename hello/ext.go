@@ -145,17 +145,28 @@ func DecodePSKModes(data []byte) ([]byte, error) {
 }
 
 // DecodeCertCompression parses the compress_certificate extension body.
+//
+// RFC 8879 §3.1 declares the algorithm vector with a *one-byte* length prefix:
+//
+//	struct {
+//	    CertificateCompressionAlgorithm algorithms<2..2^8-2>;
+//	} CertificateCompressionAlgorithms;
+//
+// which differs from the two-byte prefix used by most other TLS vectors. Real
+// clients all use the one-byte form — Chrome sends "020002" (brotli) and
+// Firefox sends "06000100020003" (zlib, brotli, zstd) — so a two-byte reader
+// rejects every real ClientHello that offers the extension.
 func DecodeCertCompression(data []byte) ([]uint16, error) {
-	if len(data) < 2 {
+	if len(data) < 1 {
 		return nil, fmt.Errorf("%w: cert compression length", ErrShortData)
 	}
-	n := int(binary.BigEndian.Uint16(data[:2]))
-	if n%2 != 0 || 2+n > len(data) {
+	n := int(data[0])
+	if n%2 != 0 || 1+n > len(data) {
 		return nil, ErrMalformed
 	}
 	out := make([]uint16, n/2)
 	for i := range out {
-		out[i] = binary.BigEndian.Uint16(data[2+2*i:])
+		out[i] = binary.BigEndian.Uint16(data[1+2*i:])
 	}
 	return out, nil
 }
@@ -268,6 +279,20 @@ func EncodeSignatureAlgorithms(algs []uint16) []byte {
 }
 
 // EncodePSKModes builds a psk_key_exchange_modes extension body.
+// EncodeCertCompression builds the compress_certificate extension body,
+// mirroring the one-byte vector length of RFC 8879 (see DecodeCertCompression).
+func EncodeCertCompression(algs []uint16) []byte {
+	if len(algs) == 0 {
+		return nil
+	}
+	out := make([]byte, 0, 1+2*len(algs))
+	out = append(out, byte(2*len(algs)))
+	for _, a := range algs {
+		out = binary.BigEndian.AppendUint16(out, a)
+	}
+	return out
+}
+
 func EncodePSKModes(modes []byte) []byte {
 	out := make([]byte, 0, 1+len(modes))
 	out = append(out, byte(len(modes)))

@@ -123,7 +123,7 @@ func TestLookupNewestVersion(t *testing.T) {
 	reg := MustBuiltin()
 	cases := map[string]string{
 		"chrome":  "158", // numeric max beats "149.0.7827.197"
-		"firefox": "151",
+		"firefox": "153",
 		"safari":  "26.0.1",
 		"edge":    "150",
 		"opera":   "116",
