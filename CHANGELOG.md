@@ -3,6 +3,31 @@
 All notable changes to tlsprint are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [v1.0.10] - 2026-12-18
+
+模块标签：`v1.0.10`（根模块，含 preset 数据）、`utls/v1.1.4`、`client/v1.1.4`。
+子模块本次只上抬对根模块的依赖（`v1.0.9` → `v1.0.10`，`client` 另把 `utls` 抬到
+`v1.1.4`）——预设数据内嵌在根模块里，不抬的话它们的使用者拿到的仍是旧的 54 个预设。
+
+### Added
+
+- **Preset**：新增 `TLS_CHROME_159_MACOS_10_15_7`（来自真实 Chrome 159.0.8154.112 的
+  `tls.peet.ws` 抓包，两次独立抓包交叉确认；headless 仅污染 UA，已归一化回
+  `Chrome/159.0.0.0`），注册表 54 → 55 个，`Lookup("chrome")` 现解析到 159。
+  已由 JA3 不变量测试和 `utls` 线上字节级回环测试覆盖。
+
+  传输层**与 158 完全一致**（自 152 起第八个版本未变）：15 个 cipher、17 个扩展的
+  **集合**（两次抓包顺序不同，仍是每条连接随机排列）、`supported_groups`
+  （`X25519MLKEM768` 在前）、`supported_versions`、签名算法（含 ML-DSA
+  `0x0904`/`0x0905`/`0x0906`）、JA4（`t13d1517h2_8daaf6152771_cb7bf5808d99`）、
+  Akamai HTTP/2 指纹（`1:65536;2:0;4:6291456;6:262144|15663105|0|m,a,s,p`）、
+  13 个请求头的**顺序**，以及 `51764` 载荷（186 字节 / 28 条目，与 155–158
+  逐字节相同）。
+
+  **实质变化只在请求头的值**：`sec-ch-ua` 的 grease 品牌轮换为
+  `"Not/A)Brand";v="8"`，品牌顺序又变回 `Google Chrome` → `Not/A)Brand` →
+  `Chromium`；UA 版本号 158 → 159。`Accept` 里的 `image/jxl` 自 155 起已在，本次未再变化。
+
 ## [v1.0.9] - 2026-12-02
 
 模块标签：`v1.0.9`（根模块，含 preset 数据与解析修复）、`utls/v1.1.3`、
